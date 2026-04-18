@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgriMitra — AI-powered crop price intelligence and market advisor for Indian farmers. Get real-time mandi prices, profit predictions, and smart selling recommendations in Hindi, Telugu, and English.">
+  <meta name="keywords" content="crop prices, mandi prices, agriculture, farming, India, price prediction, AgriMitra">
+  <meta name="theme-color" content="#064e3b">
+
+  <title>AgriMitra — AI Crop Price Intelligence & Market Advisor</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- ========== Navbar ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar__brand">
+        <img src="img/logo.png" class="navbar__logo-img" alt="AgriMitra Logo">
+        <div>
+          <div class="navbar__title text-gradient">AgriMitra</div>
+          <div class="navbar__subtitle">AI Market Intelligence</div>
+        </div>
+      </div>
+      <div class="navbar__actions">
+        <div class="weather-widget" id="weather-widget">
+          <!-- Dynamic weather content -->
+        </div>
+        <button class="schemes-btn" id="schemes-btn" aria-label="Government Schemes" title="Government Schemes">
+          🏦 <span>Govt Schemes</span>
+        </button>
+        <select class="lang-selector" id="lang-selector" aria-label="Select Language">
+          <option value="en">🇬🇧 English</option>
+          <option value="hi">🇮🇳 हिन्दी</option>
+          <option value="te">🇮🇳 తెలుగు</option>
+        </select>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== Hero Section ========== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero__badge animate-slide-down">
+        <span>🤖</span> AI-Powered Market Intelligence
+      </div>
+      <h1 class="hero__title animate-slide-up">
+        Maximize Your <span class="text-gradient">Crop Profits</span>
+      </h1>
+      <p class="hero__desc animate-slide-up stagger-2">
+        Get real-time mandi prices, smart predictions, and personalized selling advice — in your language.
+      </p>
+
+      <!-- Input Card -->
+      <form class="input-card animate-scale-in stagger-3" id="input-form">
+        <div class="input-card__row" style="margin-bottom: 12px;">
+          <div class="input-card__field">
+            <input 
+              type="text" 
+              class="input-card__input" 
+              id="user-location" 
+              placeholder="Your Location (e.g., Delhi, Hyderabad, Pune)"
+              autocomplete="off"
+              aria-label="Enter your location"
+            >
+            <button type="button" class="btn-voice" id="btn-voice-loc" aria-label="Voice Input Location">🎤</button>
+          </div>
+        </div>
+        <div class="input-card__row">
+          <div class="input-card__field">
+            <input 
+              type="text" 
+              class="input-card__input" 
+              id="user-input" 
+              placeholder="Ask me about crop prices... (e.g., I have 50kg tomatoes)"
+              autocomplete="off"
+              aria-label="Enter your crop query"
+            >
+            <button type="button" class="btn-voice" id="btn-voice" aria-label="Voice Input Crop">🎤</button>
+          </div>
+          <button type="submit" class="btn-submit" id="btn-submit" aria-label="Analyze">
+            →
+          </button>
+        </div>
+
+        <div class="input-card__examples">
+          <button type="button" class="example-chip" data-query="I have 50kg tomatoes, where should I sell?">
+            🍅 50kg Tomatoes
+          </button>
+          <button type="button" class="example-chip" data-query="100 kg rice price in Hyderabad">
+            🌾 100kg Rice
+          </button>
+          <button type="button" class="example-chip" data-query="Best market for 200kg onions near Delhi">
+            🧅 200kg Onions
+          </button>
+          <button type="button" class="example-chip" data-query="मेरे पास 100 किलो गेहूं है">
+            🌾 Wheat (Hindi demo)
+          </button>
+          <button type="button" class="example-chip" data-query="నా దగ్గర 200 కిలోల బియ్యం ఉంది">
+            🌾 Rice (Telugu demo)
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== Clarification ========== -->
+  <div class="clarification" id="clarification">
+    <div class="clarification__message">
+      <!-- Dynamic -->
+    </div>
+  </div>
+
+  <!-- ========== Results Section ========== -->
+  <section class="results section" id="results-section">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="results__header">
+        <h2 id="results-title" class="results__title">Analysis Report</h2>
+        <span id="results-meta" class="results__meta"></span>
+      </div>
+
+      
+      
+      <!-- Main Metric Cards -->
+      <div class="results__grid" id="results-grid">
+        <!-- Dynamic cards rendered by UI.js -->
+      </div>
+
+      <!-- Recommendation Panel -->
+      <div class="recommendation-panel" id="recommendation-panel">
+        <div class="recommendation-panel__header">
+          <span class="recommendation-panel__icon">🧠</span>
+          <h3 class="recommendation-panel__title">Smart Recommendation</h3>
+        </div>
+        <div class="recommendation-panel__body">
+          <!-- Dynamic content -->
+        </div>
+      </div>
+
+      <!-- AGMARKNET Raw Data Table -->
+      <div class="table-wrapper" id="agmarknet-table-wrapper" style="margin-bottom: 1.5rem;">
+        <div class="table-wrapper__header">
+          <span>🏦</span>
+          <h4 class="table-wrapper__title">AGMARKNET Market Data</h4>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="comparison-table agmarknet-table">
+            <thead>
+              <tr>
+                <th>Commodity</th>
+                <th>Variety</th>
+                <th>MSP (₹)</th>
+                <th>Price (3 Days)</th>
+                <th>Arrivals (MT)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Dynamic -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
+        <!-- Price Trend Chart -->
+        <div class="chart-container">
+          <div class="chart-container__header">
+            <h4 class="chart-container__title">📈 Price Trend (30 Days)</h4>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="price-trend-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Profit Breakdown -->
+        <div class="chart-container">
+          <div class="chart-container__header">
+            <h4 class="chart-container__title">💰 Profit Breakdown</h4>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="profit-breakdown-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Market Comparison Chart -->
+        <div class="chart-container">
+        <div class="chart-container__header">
+          <h4 class="chart-container__title">🏪 Market Comparison</h4>
+        </div>
+        <div class="chart-canvas-wrapper">
+          <canvas id="market-comparison-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Market Comparison Table -->
+      <div class="table-wrapper" id="market-table-wrapper" style="margin-top: 1.5rem;">
+        <div class="table-wrapper__header">
+          <span>📊</span>
+          <h4 class="table-wrapper__title">Top Markets Comparison</h4>
+        </div>
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Market</th>
+              <th>Price</th>
+              <th>Distance</th>
+              <th>Transport Cost</th>
+              <th>Net Profit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Dynamic -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- What-If Section -->
+      <h3 style="margin-top: 2rem; margin-bottom: 1rem; font-size: 1.25rem;">
+        🔁 What-If Analysis
+      </h3>
+      <div class="whatif-section" id="whatif-section">
+        <!-- Dynamic -->
+      </div>
+
+      <!-- External Factors -->
+      <h3 style="margin-top: 2rem; margin-bottom: 0.5rem; font-size: 1.25rem;">
+        🌍 External Factors
+      </h3>
+      <div class="factors-grid" id="factors-grid">
+        <!-- Dynamic -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== Loading Overlay ========== -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Analyzing market data...</div>
+  </div>
+
+  <!-- ========== Government Schemes Panel ========== -->
+  <div class="schemes-panel" id="schemes-panel">
+    <div class="schemes-panel__overlay" onclick="SchemesModule.close()"></div>
+    <div class="schemes-panel__drawer">
+      <div class="schemes-panel__header">
+        <div>
+          <h2 class="schemes-panel__title">🏦 Government Schemes</h2>
+          <p class="schemes-panel__subtitle">Personalized recommendations for you</p>
+        </div>
+        <button class="schemes-panel__close" onclick="SchemesModule.close()" aria-label="Close">&times;</button>
+      </div>
+      <div class="schemes-panel__body">
+        <p class="schemes-panel__empty">🌾 Search for a crop first, then open schemes to get personalized recommendations based on your location and crop.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Footer ========== -->
+  <footer class="footer">
+    <div class="container">
+      <p>🌾 AgriMitra — AI Crop Price Intelligence & Market Advisor</p>
+      <p style="margin-top: 4px; opacity: 0.6;">
+        Built with <span class="footer__heart">❤️</span> for Indian Farmers
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========== Scripts (order matters) ========== -->
+  <script src="js/data-engine.js"></script>
+  <script src="js/price-predictor.js"></script>
+  <script src="js/profit-calculator.js"></script>
+  <script src="js/risk-scorer.js"></script>
+  <script src="js/what-if.js"></script>
+  <script src="js/language.js"></script>
+  <script src="js/entity-extractor.js"></script>
+  <script src="js/recommendation.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/schemes.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
