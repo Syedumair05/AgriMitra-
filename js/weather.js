@@ -5,7 +5,10 @@
 const WeatherModule = (() => {
   // ⚠️ Replace with your free Weatherstack API key from: https://weatherstack.com/signup/free
   const API_KEY = '30a89295be5cab23f44b424ca84e0e39';
-  const BASE_URL = 'http://api.weatherstack.com/current';
+  
+  // Use Vercel proxy if deployed online to bypass HTTP Mixed Content blocks
+  const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  const BASE_URL = isLocal ? 'http://api.weatherstack.com/current' : '/api/weather';
 
   let cachedWeather = null;
   let lastFetchTime = 0;

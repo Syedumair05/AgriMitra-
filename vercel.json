@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/weather",
+      "destination": "http://api.weatherstack.com/current"
+    }
+  ]
+}
